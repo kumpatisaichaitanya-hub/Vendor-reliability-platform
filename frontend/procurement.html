@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement - VRP</title>
+    
+    
+    <link rel="stylesheet" href="css/dashboard.css"> 
+    <link rel="stylesheet" href="css/vendor.css"> 
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>VRP Admin</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="vendors.html"><i class="fas fa-users"></i> Vendors</a></li>
+                
+                <li class="active"><a href="procurement.html"><i class="fas fa-shopping-cart"></i> Procurement</a></li>
+                <li><a href="reliability.html"><i class="fas fa-chart-line"></i> Reliability</a></li>
+                <li><a href="contracts.html"><i class="fas fa-file-signature"></i> Contracts</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <header>
+                <div class="header-title">
+                    <h1>Procurement / Purchase Orders</h1>
+                </div>
+                <button class="add-btn" id="addOrderBtn"><i class="fas fa-plus"></i> Create Order</button>
+            </header>
+
+            <!-- Orders Data Table -->
+            <section class="table-section">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Vendor Name</th>
+                            <th>Item/Service</th>
+                            <th>Total Cost</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Create Order Modal (Pop-up Form) -->
+            <div id="addOrderModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" id="closeOrderModal">&times;</span>
+                    
+                    <h2>Create Purchase Order</h2>
+                    
+                    <form id="addOrderForm">
+                        <input type="hidden" id="orderId">
+                        
+                        <div class="input-group">
+                            <label for="vendorSelect">Select Vendor</label>
+                           
+                            <select id="vendorSelect" required>
+                                <option value="">-- Select a Vendor --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="itemName">Item / Service Name</label>
+                            <input type="text" id="itemName" required placeholder="Ex: Laptops">
+                        </div>
+                        <div class="input-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" required placeholder="Ex: 10" min="1">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="totalCost">Total Cost (₹)</label>
+                            <input type="number" id="totalCost" required placeholder="Ex: 500000" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="orderStatus">Order Status</label>
+                            <select id="orderStatus" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="add-btn">Save Order</button>
+                            <button type="button" class="cancel-btn" id="cancelOrderModal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- JavaScript connection -->
+    <script src="js/procurement.js"></script>
+</body>
+</html>

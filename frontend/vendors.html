@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Management - VRP</title>
+    
+    <!-- CSS for general dashboard layout -->
+    <link rel="stylesheet" href="css/dashboard.css"> 
+    
+    <!-- CSS specific to the vendors page (tables, modals) -->
+    <link rel="stylesheet" href="css/vendor.css"> 
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>VRP Admin</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="vendors.html"><i class="fas fa-users"></i> Vendors</a></li>
+                <li><a href="procurement.html"><i class="fas fa-shopping-cart"></i> Procurement</a></li>
+                <li><a href="reliability.html"><i class="fas fa-chart-line"></i> Reliability</a></li>
+                <li><a href="contracts.html"><i class="fas fa-file-signature"></i> Contracts</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Header Section -->
+            <header>
+                <div class="header-title">
+                    <h1>Vendor Management</h1>
+                </div>
+                <!-- Button to trigger the modal -->
+                <button class="add-btn" id="addVendorBtn"><i class="fas fa-plus"></i> Add New Vendor</button>
+            </header>
+
+            <!-- Vendors Data Table Section -->
+            <section class="table-section">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vendor Name</th>
+                            <th>Contact Email</th>
+                            <th>Service Type</th>
+                            <th>Risk Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendorsTableBody">
+                        <!-- Data will be dynamically populated here by JavaScript -->
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Loading vendors...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Add/Edit Vendor Modal (Pop-up Form) -->
+            <div id="addVendorModal" class="modal">
+                <div class="modal-content">
+                    
+                    <!-- Close Button for Modal -->
+                    <span class="close-btn" id="closeModal">&times;</span>
+                    
+                    <h2>Add New Vendor</h2>
+                    
+                    <!-- Vendor Registration Form -->
+                    <form id="addVendorForm">
+                        
+                      
+                        <input type="hidden" id="vendorId">
+                        
+                        <div class="input-group">
+                            <label for="vendorName">Vendor Name</label>
+                            <input type="text" id="vendorName" required placeholder="Ex: ABC Tech">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="contactPerson">Contact Person</label>
+                            <input type="text" id="contactPerson" required placeholder="Ex: John Doe">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required placeholder="contact@abctech.com">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="text" id="phone" required placeholder="Ex: 9876543210">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Raw Material Suppliers">Raw Material Suppliers</option>
+                                <option value="Equipment Vendors">Equipment Vendors</option>
+                                <option value="IT Vendors">IT Vendors</option>
+                                <option value="Service Providers">Service Providers</option>
+                                <option value="Logistics Partners">Logistics Partners</option>
+                                <option value="Maintenance Vendors">Maintenance Vendors</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="riskLevel">Risk Level</label>
+                            <select id="riskLevel" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="add-btn">Save Vendor</button>
+                            <button type="button" class="cancel-btn" id="cancelModal">Cancel</button>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- JavaScript connection -->
+    <script src="js/vendors.js"></script>
+</body>
+</html>

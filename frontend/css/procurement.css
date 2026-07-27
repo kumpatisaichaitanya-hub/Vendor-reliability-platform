@@ -1,0 +1,65 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page Header Styling */
+h2 {
+    color: #212529;
+    letter-spacing: -0.5px;
+}
+
+/* Controls Header Card */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid #dee2e6;
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Table Styling */
+.table {
+    border-color: #f1f3f5;
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 12px;
+}
+
+.table tbody td {
+    padding: 14px 12px;
+    font-size: 0.95rem;
+}
+
+/* Status Badges */
+.badge {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+/* Custom Modal UI */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f3f5;
+    padding: 20px 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid #f1f3f5;
+    padding: 16px 24px;
+}
