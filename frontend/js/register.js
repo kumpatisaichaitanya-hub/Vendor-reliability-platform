@@ -1,39 +1,63 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
+   
+    const form = document.querySelector("form"); 
+    const errorMessage = document.getElementById("error-message") || document.createElement("p");
     
-    const form = document.getElementById('registerForm');
-    const errorMessage = document.getElementById('errorMessage');
 
-    form.addEventListener('submit', async function(e) {
+    if (!document.getElementById("error-message")) {
+        errorMessage.id = "error-message";
+        errorMessage.style.color = "red";
+        errorMessage.style.textAlign = "center";
+        errorMessage.style.display = "none";
+        form.prepend(errorMessage);
+    }
+
+    form.addEventListener("submit", async function (e) {
         e.preventDefault(); 
 
-        const userData = {
-            username: document.getElementById('username').value,
-            email: document.getElementById('email').value,
-            password: document.getElementById('password').value,
-            role: document.getElementById('role').value
-        };
+
+        const username = document.getElementById("username") ? document.getElementById("username").value : document.querySelector('input[type="text"]').value;
+        const email = document.getElementById("email") ? document.getElementById("email").value : document.querySelector('input[type="email"]').value;
+        const password = document.getElementById("password") ? document.getElementById("password").value : document.querySelector('input[type="password"]').value;
+        const role = document.querySelector("select").value; 
 
         try {
-            // Note: Change this URL if your backend registration route is different
-            const response = await fetch('http://127.0.0.1:8000/auth/register', { 
-                method: 'POST',
+            
+            const response = await fetch("http://127.0.0.1:8000/auth/register", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
-                body: JSON.stringify(userData)
+                body: JSON.stringify({
+                    full_name: username,  
+                    email: email,
+                    password: password,
+                    role: role
+                })
             });
 
             if (response.ok) {
                 alert("Registration Successful! Please login.");
-                window.location.href = "login.html"; // సక్సెస్ అయితే లాగిన్ పేజీకి పంపిస్తాం
-            } else {
+                window.location.href = "login.html"; 
+            } 
+          
+            else {
                 const data = await response.json();
-                errorMessage.innerText = data.detail || "Registration failed. Try again.";
+                let errorText = "Registration failed. Try again.";
+                
+                
+                if (typeof data.detail === 'string') {
+                    errorText = data.detail;
+                } else if (Array.isArray(data.detail)) {
+                    errorText = data.detail.map(err => err.msg).join(", ");
+                }
+                
+                errorMessage.innerText = errorText;
                 errorMessage.style.display = "block";
             }
         } catch (error) {
-            console.error("Error:", error);
-            errorMessage.innerText = "Server error. Is backend running?";
+            console.error("Fetch Error:", error);
+            errorMessage.innerText = "Network Error: Cannot connect to the server.";
             errorMessage.style.display = "block";
         }
     });
