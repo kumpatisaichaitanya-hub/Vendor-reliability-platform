@@ -1,89 +1,71 @@
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", async function() {
+    const token = localStorage.getItem('access_token');
     
-    // Elements to display summary numbers
-    const vendorCountEl = document.getElementById("total-vendors-count");
-    const orderCountEl = document.getElementById("total-orders-count");
-    const avgQualityEl = document.getElementById("avg-quality-score");
+    const logoutButton = document.getElementById('logoutBtn');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', function() {
+            localStorage.removeItem('access_token');
+            window.location.href = "login.html";
+        });
+    }
 
     try {
-        // Fetch vendors data from backend
-        const vendorResponse = await fetch("http://127.0.0.1:8000/vendors/");
-        let vendorCount = 0;
-        let vendorNames = [];
-        let qualityScores = [];
+        const headers = {};
+        if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        if (vendorResponse.ok) {
-            const vendors = await vendorResponse.json();
-            vendorCount = vendors.length;
-            vendorCountEl.innerText = vendorCount;
+        // 1. Fetch counts for summary cards
+        const [vendorsRes, procurementRes, contractsRes] = await Promise.all([
+            fetch('http://127.0.0.1:8000/vendors/', { headers }),
+            fetch('http://127.0.0.1:8000/procurement/', { headers }),
+            fetch('http://127.0.0.1:8000/contracts/', { headers })
+        ]);
 
-            // Generate mock analytics data for charts based on vendor list
-            vendors.forEach(vendor => {
-                vendorNames.push(vendor.name);
-                // Mock score between 6 and 10
-                const score = (Math.random() * (10 - 6) + 6).toFixed(1);
-                qualityScores.push(parseFloat(score));
-            });
+        if (vendorsRes.ok) {
+            const vendors = await vendorsRes.json();
+            const el = document.getElementById('totalVendors');
+            if (el) el.textContent = vendors.length;
+        }
 
-            // Calculate overall average score
-            if (qualityScores.length > 0) {
-                const totalScore = qualityScores.reduce((acc, curr) => acc + curr, 0);
-                avgQualityEl.innerText = (totalScore / qualityScores.length).toFixed(1);
+        if (procurementRes.ok) {
+            const orders = await procurementRes.json();
+            const el = document.getElementById('totalOrders');
+            if (el) el.textContent = orders.length;
+
+            // 2. Populate Recent Orders Table
+            const recentTable = document.getElementById('recentOrdersTable');
+            if (recentTable) {
+                recentTable.innerHTML = '';
+                if (orders.length === 0) {
+                    recentTable.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 15px;">No recent orders found.</td></tr>';
+                } else {
+                    orders.slice(-5).reverse().forEach(order => {
+                        const tr = document.createElement('tr');
+                        tr.style.borderBottom = "1px solid #eee";
+                        tr.innerHTML = `
+                            <td style="padding: 12px;">#${order.id}</td>
+                            <td style="padding: 12px;">#${order.vendor_id}</td>
+                            <td style="padding: 12px;">${order.item_name}</td>
+                            <td style="padding: 12px;">${order.quantity}</td>
+                            <td style="padding: 12px; font-weight: bold; color: ${order.status === 'Delivered' ? 'green' : 'orange'};">${order.status}</td>
+                        `;
+                        recentTable.appendChild(tr);
+                    });
+                }
             }
         }
 
-        // Initialize Bar Chart (Vendor Performance)
-        const ctxBar = document.getElementById('vendorPerformanceChart').getContext('2d');
-        new Chart(ctxBar, {
-            type: 'bar',
-            data: {
-                labels: vendorNames.length > 0 ? vendorNames : ['Vendor A', 'Vendor B', 'Vendor C'],
-                datasets: [{
-                    label: 'Quality Score (out of 10)',
-                    data: qualityScores.length > 0 ? qualityScores : [8.5, 7.2, 9.1],
-                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: { display: true, text: 'Vendor Quality Ratings' }
-                },
-                scales: {
-                    y: { beginAtZero: true, max: 10 }
-                }
-            }
-        });
-
-        // Initialize Doughnut Chart (Order Status Mock Data)
-        const ctxPie = document.getElementById('orderStatusChart').getContext('2d');
-        new Chart(ctxPie, {
-            type: 'doughnut',
-            data: {
-                labels: ['Completed', 'Pending', 'Delayed'],
-                datasets: [{
-                    data: [15, 5, 2], // Dummy data for orders breakdown
-                    backgroundColor: [
-                        'rgba(75, 192, 192, 0.6)', // Green
-                        'rgba(255, 206, 86, 0.6)', // Yellow
-                        'rgba(255, 99, 132, 0.6)'  // Red
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: { display: true, text: 'Purchase Orders Status' }
-                }
-            }
-        });
-
-        // We will update actual Order Count later when Order API is fully integrated
-        orderCountEl.innerText = "22"; // Static mock count for now
+        if (contractsRes.ok) {
+            const contracts = await contractsRes.json();
+            const activeContracts = contracts.filter(c => c.status === 'Active').length;
+            const el = document.getElementById('totalContracts');
+            if (el) el.textContent = activeContracts;
+        }
 
     } catch (error) {
-        console.error("Dashboard Error:", error);
+        console.error("Failed to load dashboard data:", error);
+        const recentTable = document.getElementById('recentOrdersTable');
+        if (recentTable) {
+            recentTable.innerHTML = '<tr><td colspan="5" style="text-align: center; color: red; padding: 15px;">Failed to load orders.</td></tr>';
+        }
     }
 });

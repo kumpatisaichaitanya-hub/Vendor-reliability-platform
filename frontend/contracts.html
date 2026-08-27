@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contracts - VRP</title>
+    
+    <link rel="stylesheet" href="css/dashboard.css"> 
+    <link rel="stylesheet" href="css/vendor.css"> 
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>VRP Admin</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="vendors.html"><i class="fas fa-users"></i> Vendors</a></li>
+                <li><a href="procurement.html"><i class="fas fa-shopping-cart"></i> Procurement</a></li>
+                <li><a href="reliability.html"><i class="fas fa-chart-line"></i> Reliability</a></li>
+                <li class="active"><a href="contracts.html"><i class="fas fa-file-signature"></i> Contracts</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <header>
+                <div class="header-title">
+                    <h1>Vendor Contracts Management</h1>
+                </div>
+                <button class="add-btn" id="addContractBtn"><i class="fas fa-plus"></i> Add Contract</button>
+            </header>
+
+            <!-- Contracts Data Table -->
+            <section class="table-section">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Contract ID</th>
+                            <th>Vendor Name</th>
+                            <th>Title</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contractsTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center;">Loading contracts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Create/Edit Contract Modal -->
+            <div id="addContractModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" id="closeContractModal">&times;</span>
+                    
+                    <h2>Add New Contract</h2>
+                    
+                    <form id="addContractForm">
+                        <input type="hidden" id="contractId">
+                        
+                        <div class="input-group">
+                            <label for="vendorSelect">Select Vendor</label>
+                            <select id="vendorSelect" required>
+                                <option value="">-- Select a Vendor --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="contractTitle">Contract Title</label>
+                            <input type="text" id="contractTitle" required placeholder="Ex: Annual IT Supply Agreement">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="contractStatus">Status</label>
+                            <select id="contractStatus" required>
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Expired">Expired</option>
+                                <option value="Terminated">Terminated</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="add-btn">Save Contract</button>
+                            <button type="button" class="cancel-btn" id="cancelContractModal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- JavaScript connection -->
+    <script src="js/contracts.js"></script>
+</body>
+</html>

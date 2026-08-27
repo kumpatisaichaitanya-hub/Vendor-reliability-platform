@@ -3,138 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendor Management - VRP</title>
-    
-    <!-- CSS for general dashboard layout -->
-    <link rel="stylesheet" href="css/dashboard.css"> 
-    
-    <!-- CSS specific to the vendors page (tables, modals) -->
-    <link rel="stylesheet" href="css/vendor.css"> 
-    
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Vendors - VRP</title>
+<link rel="stylesheet" href="css/vendor.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; background-color: #f4f7f6; }
+        .sidebar { width: 250px; background-color: #2c3e50; color: white; height: 100vh; padding: 20px 0; position: fixed; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; color: white; padding: 15px 20px; text-decoration: none; }
+        .sidebar a:hover, .sidebar a.active { background-color: #34495e; border-left: 4px solid #3498db; }
+        .main-content { margin-left: 250px; flex: 1; padding: 20px; width: calc(100% - 250px); }
+        .header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        
+        .form-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .form-container input, .form-container select { padding: 10px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn { padding: 10px 15px; border: none; color: white; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .btn-add { background-color: #27ae60; }
+        .btn-approve { background-color: #3498db; font-size: 12px; margin-right: 5px; }
+        .btn-reject { background-color: #e74c3c; font-size: 12px; margin-right: 5px; }
+        .btn-delete { background-color: #c0392b; font-size: 12px; }
+
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: bold; }
+        .status-pending { color: orange; font-weight: bold; }
+        .status-approved { color: green; font-weight: bold; }
+        .status-rejected { color: red; font-weight: bold; }
+    </style>
 </head>
 <body>
-    <div class="dashboard-container">
-        
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>VRP Admin</h2>
-            </div>
-            <ul class="nav-links">
-                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
-                <li class="active"><a href="vendors.html"><i class="fas fa-users"></i> Vendors</a></li>
-                <li><a href="procurement.html"><i class="fas fa-shopping-cart"></i> Procurement</a></li>
-                <li><a href="reliability.html"><i class="fas fa-chart-line"></i> Reliability</a></li>
-                <li><a href="contracts.html"><i class="fas fa-file-signature"></i> Contracts</a></li>
-            </ul>
-            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </aside>
 
-        <!-- Main Content Area -->
-        <main class="main-content">
-            
-            <!-- Header Section -->
-            <header>
-                <div class="header-title">
-                    <h1>Vendor Management</h1>
-                </div>
-                <!-- Button to trigger the modal -->
-                <button class="add-btn" id="addVendorBtn"><i class="fas fa-plus"></i> Add New Vendor</button>
-            </header>
-
-            <!-- Vendors Data Table Section -->
-            <section class="table-section">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Vendor Name</th>
-                            <th>Contact Email</th>
-                            <th>Service Type</th>
-                            <th>Risk Level</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="vendorsTableBody">
-                        <!-- Data will be dynamically populated here by JavaScript -->
-                        <tr>
-                            <td colspan="6" style="text-align: center;">Loading vendors...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- Add/Edit Vendor Modal (Pop-up Form) -->
-            <div id="addVendorModal" class="modal">
-                <div class="modal-content">
-                    
-                    <!-- Close Button for Modal -->
-                    <span class="close-btn" id="closeModal">&times;</span>
-                    
-                    <h2>Add New Vendor</h2>
-                    
-                    <!-- Vendor Registration Form -->
-                    <form id="addVendorForm">
-                        
-                      
-                        <input type="hidden" id="vendorId">
-                        
-                        <div class="input-group">
-                            <label for="vendorName">Vendor Name</label>
-                            <input type="text" id="vendorName" required placeholder="Ex: ABC Tech">
-                        </div>
-                        
-                        <div class="input-group">
-                            <label for="contactPerson">Contact Person</label>
-                            <input type="text" id="contactPerson" required placeholder="Ex: John Doe">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" required placeholder="contact@abctech.com">
-                        </div>
-                        
-                        <div class="input-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="text" id="phone" required placeholder="Ex: 9876543210">
-                        </div>
-
-                        <div class="input-group">
-                            <label for="category">Category</label>
-                            <select id="category" required>
-                                <option value="Raw Material Suppliers">Raw Material Suppliers</option>
-                                <option value="Equipment Vendors">Equipment Vendors</option>
-                                <option value="IT Vendors">IT Vendors</option>
-                                <option value="Service Providers">Service Providers</option>
-                                <option value="Logistics Partners">Logistics Partners</option>
-                                <option value="Maintenance Vendors">Maintenance Vendors</option>
-                            </select>
-                        </div>
-                        
-                        <div class="input-group">
-                            <label for="riskLevel">Risk Level</label>
-                            <select id="riskLevel" required>
-                                <option value="Low">Low</option>
-                                <option value="Medium">Medium</option>
-                                <option value="High">High</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-actions">
-                            <button type="submit" class="add-btn">Save Vendor</button>
-                            <button type="button" class="cancel-btn" id="cancelModal">Cancel</button>
-                        </div>
-                    </form>
-                    
-                </div>
-            </div>
-            
-        </main>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>VRP Admin</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="vendors.html" class="active">Vendors</a>
+        <a href="procurement.html">Procurement</a>
+        <a href="reliability.html">Reliability</a>
+        <a href="notifications.html">Notifications 🔔</a>
     </div>
 
-    <!-- JavaScript connection -->
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h2>Vendor Management</h2>
+            <div>Welcome, Admin</div>
+        </div>
+
+        <!-- Add Vendor Form -->
+        <div class="form-container">
+            <h3>Add New Vendor</h3>
+            <form id="add-vendor-form">
+                <input type="text" id="v-name" placeholder="Vendor Name" required>
+                <input type="email" id="v-email" placeholder="Email Address" required>
+                <input type="text" id="v-phone" placeholder="Phone Number" required>
+                <select id="v-service" required>
+                    <option value="">Select Service Type</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Logistics">Logistics</option>
+                </select>
+                <button type="submit" class="btn btn-add">Add Vendor</button>
+            </form>
+        </div>
+
+        <!-- Vendors Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="vendor-table-body">
+                <!-- Data will be populated by JS -->
+            </tbody>
+        </table>
+    </div>
+
     <script src="js/vendors.js"></script>
 </body>
 </html>
